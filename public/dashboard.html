@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard | Dashboard Demo</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-body-tertiary">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand fw-semibold" href="#">Dashboard</a>
+        <div class="ms-auto d-flex align-items-center gap-3">
+          <span id="currentUserBadge" class="badge text-bg-light text-dark"></span>
+          <button id="logoutBtn" class="btn btn-light btn-sm">Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-4">
+      <div id="guardAlert" class="alert alert-warning d-none" role="alert"></div>
+
+      <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="mb-0">Users Table</h5>
+            <small class="text-muted"
+              >Admin sees all users. User sees only their own record.</small
+            >
+          </div>
+          <span id="roleBadge" class="badge text-bg-secondary"></span>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Username</th>
+                  <th>Email</th>
+                  <th>Password</th>
+                  <th>Confirm Password</th>
+                </tr>
+              </thead>
+              <tbody id="usersTbody">
+                <tr>
+                  <td colspan="4" class="text-center text-muted">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        window.Auth.guardOnDashboard();
+        window.Dashboard.render();
+      });
+    </script>
+  </body>
+  </html>
+
